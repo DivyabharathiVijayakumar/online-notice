@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Notice Board</title>
+</head>
+<body>
+  <h1>Online Notice Board</h1>
+
+  <h2>Post a Notice (Admin)</h2>
+  <form id="noticeForm">
+    <label>Title:</label><br>
+    <input type="text" id="title" required><br><br>
+    <label>Message:</label><br>
+    <textarea id="message" rows="4" cols="40" required></textarea><br><br>
+    <button type="submit">Post Notice</button>
+  </form>
+
+  <h2>All Notices</h2>
+  <div id="noticeBoard"></div>
+
+  <script>
+    // Function to show all notices
+    function showNotices() {
+      const board = document.getElementById('noticeBoard');
+      board.innerHTML = '';
+      const notices = JSON.parse(localStorage.getItem('notices')) || [];
+      for (let n of notices) {
+        const div = document.createElement('div');
+        div.style.border = '1px solid black';
+        div.style.margin = '10px';
+        div.style.padding = '10px';
+        div.innerHTML = '<h3>' + n.title + '</h3><p>' + n.message + '</p>';
+        board.appendChild(div);
+      }
+    }
+
+    // When admin posts a new notice
+    document.getElementById('noticeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const message = document.getElementById('message').value;
+      const notices = JSON.parse(localStorage.getItem('notices')) || [];
+      notices.push({ title: title, message: message });
+      localStorage.setItem('notices', JSON.stringify(notices));
+      document.getElementById('noticeForm').reset();
+      showNotices();
+    });
+
+    // Update notices instantly when another tab changes
+    window.addEventListener('storage', showNotices);
+
+    // Display existing notices when page loads
+    showNotices();
+  </script>
+</body>
+</html>
