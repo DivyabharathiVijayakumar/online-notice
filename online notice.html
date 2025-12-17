@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<title>notice</title>
+<style>
+form{
+width:500px;
+height:400px;
+align:center;
+margin:100px;
+margin-left:450px;
+padding:50px;
+border-width:10px;
+border-color:pink;
+border-style:solid;
+background-image:url("C:/Users/Divyabharathi/OneDrive/Pictures/pink.jpeg");
+background-position:left;
+background-repeat:repeat;
+background-align:center;
+}
+button,input{
+height:3 0px;
+}
+</style>
+</head>
+<body>
+<h1 align="center">ONLINE NOTICE BOARD</h1>
+<h2 align="center">POST A NOTICE</h2>
+<p>
+  <form action="php/insert.php" method="post">
+    <label style="font-size:40px">  Title:</label><br>
+    <input type="title" placeholder="Enter the title"name="title" required><br>
+    <label style="font-size:40px">  Message:</label><br>
+    <textarea rows="4" cols="40" name="msg" required></textarea><br>
+    <lable style="font-size:40px">Date:</lable><br>
+    <input type="date" name="ndate"><br><br>
+    <!--
+<input type="submit">
+-->
+<button type="submit">Post notice</button>
+</p>
+</form>
+</body>
+</html>

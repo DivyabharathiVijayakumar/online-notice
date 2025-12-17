@@ -1,0 +1,71 @@
+
+/* Page background and text */
+body {
+    font-family: Arial;
+    background: seashell;
+}
+
+/* Main heading */
+h1 {
+    color: brown;
+    text-align: center;
+    background: moccasin;
+    padding: 25px;
+    border-bottom: 3px solid peru;
+    letter-spacing: 1px;
+}
+hr {
+    border: none;
+    height: 2px;
+    background: burlywood;
+    width: 90%;
+    margin: 20px;
+}
+p,a {
+    color: saddlebrown;
+    margin:12px;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+ a:hover {
+    background: moccasin;
+    color: brown;
+    font-style: italic;
+    box-shadow: 1px 1px 5px tan;
+}
+h2 {
+    color: sienna;
+    margin-left: 25px;
+}
+ul {
+    padding-left: 25px;
+}
+
+li {
+    background: floralwhite;
+    padding: 18px 20px;
+    margin: 15px 0;
+    width: 75%;
+    border-left: 6px solid brown;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px tan;
+    line-height: 1.5;
+}
+
+p{
+    background: moccasin;
+    padding: 12px;
+    font-weight: bold;
+    margin-top: 30px;
+    letter-spacing: 0.5px;
+}
+img {
+    margin: 25px auto;
+    border: 5px solid peru;
+    border-radius: 12px;
+    width: 500px;
+    height: 400px;
+    box-shadow: 3px 3px 12px tan;
+}
